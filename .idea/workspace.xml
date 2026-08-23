@@ -5,7 +5,8 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="88aa5a2d-444b-406c-9f67-866d0ba62c61" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/part_4_mvp.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/part_4_requirements.txt" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -71,7 +72,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787477695532</updated>
-      <workItem from="1787477696667" duration="13866000" />
+      <workItem from="1787477696667" duration="14693000" />
     </task>
     <servers />
   </component>

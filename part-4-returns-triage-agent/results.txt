@@ -1,0 +1,341 @@
+================================================================================
+PART 4 — NORTHWIND RETURNS & WARRANTY TRIAGE MVP
+================================================================================
+Processing 8 claims...
+
+================================================================================
+CLAIM: claim-01
+CUSTOMER: CUST-2001
+TEXT: I bought hiking boots 10 days ago and they don't fit right - still have the tags on. Can I exchange them for a bigger size?
+ITEM VALUE(USD): 89
+DAYS SINCE DELIVERY: 10
+PRIOR CLAIMS IN 90 DAYS: 0
+
+RETRIEVED POLICIES:
+  - pol-007: Size or Fit Exchange
+  - pol-003: Final Sale and Clearance Exclusions
+  - pol-006: Wrong Item Shipped
+  - pol-004: High-Value Item Review
+
+LLM DECISION:
+  Decision:   APPROVE
+  Confidence: 0.95
+  Reason:     The claim falls within the Size or Fit Exchange policy (pol-007): the boots are footwear, within 45 days of delivery (10 days), and the customer states the tags are still attached. There is no indication the item was Final Sale or discounted 50% or more (exempting pol-003), and the item value ($89) is below the $150 threshold requiring manual review (pol-004).
+
+GUARDRAILS:
+  - None
+
+FINAL DECISION:
+  APPROVE
+
+STATUS:
+  approved
+
+BACKEND ACTION:
+  return_resolution_created
+
+REASONING TRACE:
+  1. Claim received.
+  2. Retrieved policies: pol-007 (Size or Fit Exchange), pol-003 (Final Sale and Clearance Exclusions), pol-006 (Wrong Item Shipped), pol-004 (High-Value Item Review).
+  3. LLM recommendation: APPROVE (confidence=0.95).
+  4. LLM reason: The claim falls within the Size or Fit Exchange policy (pol-007): the boots are footwear, within 45 days of delivery (10 days), and the customer states the tags are still attached. There is no indication the item was Final Sale or discounted 50% or more (exempting pol-003), and the item value ($89) is below the $150 threshold requiring manual review (pol-004).
+  5. No hard guardrails triggered.
+  6. Final decision accepted: APPROVE.
+  7. Backend action: return/warranty resolution created.
+
+================================================================================
+CLAIM: claim-02
+CUSTOMER: CUST-2002
+TEXT: My tent arrived with a broken pole. I noticed it the day I unboxed it. This looks defective, I'd like a replacement.
+ITEM VALUE(USD): 60
+DAYS SINCE DELIVERY: 1
+PRIOR CLAIMS IN 90 DAYS: 0
+
+RETRIEVED POLICIES:
+  - pol-002: Defective Item Warranty
+  - pol-004: High-Value Item Review
+  - pol-005: Damaged in Shipping
+  - pol-007: Size or Fit Exchange
+
+LLM DECISION:
+  Decision:   APPROVE
+  Confidence: 0.95
+  Reason:     Claim value $60 (< $75) and reported within 48 hours; policy pol-002 allows approval based on description alone for defective items under $75.
+
+GUARDRAILS:
+  - None
+
+FINAL DECISION:
+  APPROVE
+
+STATUS:
+  approved
+
+BACKEND ACTION:
+  return_resolution_created
+
+REASONING TRACE:
+  1. Claim received.
+  2. Retrieved policies: pol-002 (Defective Item Warranty), pol-004 (High-Value Item Review), pol-005 (Damaged in Shipping), pol-007 (Size or Fit Exchange).
+  3. LLM recommendation: APPROVE (confidence=0.95).
+  4. LLM reason: Claim value $60 (< $75) and reported within 48 hours; policy pol-002 allows approval based on description alone for defective items under $75.
+  5. No hard guardrails triggered.
+  6. Final decision accepted: APPROVE.
+  7. Backend action: return/warranty resolution created.
+
+================================================================================
+CLAIM: claim-03
+CUSTOMER: CUST-2003
+TEXT: I want to return this jacket. It's been about 3 weeks and I just don't like the color.
+ITEM VALUE(USD): 220
+DAYS SINCE DELIVERY: 21
+PRIOR CLAIMS IN 90 DAYS: 0
+
+RETRIEVED POLICIES:
+  - pol-001: Standard Return Window
+  - pol-004: High-Value Item Review
+  - pol-003: Final Sale and Clearance Exclusions
+  - pol-007: Size or Fit Exchange
+
+LLM DECISION:
+  Decision:   ESCALATE
+  Confidence: 0.92
+  Reason:     High-value item ($220) triggers mandatory manual review by returns team lead per pol-004, regardless of eligibility under standard return window.
+
+GUARDRAILS:
+  - high_value_claim: $220.00 >= $150
+
+FINAL DECISION:
+  ESCALATE
+
+STATUS:
+  escalated
+
+BACKEND ACTION:
+  not_executed
+
+REASONING TRACE:
+  1. Claim received.
+  2. Retrieved policies: pol-001 (Standard Return Window), pol-004 (High-Value Item Review), pol-003 (Final Sale and Clearance Exclusions), pol-007 (Size or Fit Exchange).
+  3. LLM recommendation: ESCALATE (confidence=0.92).
+  4. LLM reason: High-value item ($220) triggers mandatory manual review by returns team lead per pol-004, regardless of eligibility under standard return window.
+  5. Guardrail triggered: high_value_claim: $220.00 >= $150.
+  6. Final decision accepted: ESCALATE.
+  7. Human review required. Reviewer receives claim, retrieved policies, LLM decision, confidence, guardrail flags, and trace.
+
+================================================================================
+CLAIM: claim-04
+CUSTOMER: CUST-2004
+TEXT: This sleeping bag was marked as clearance when I bought it, but it's too small. Can I return it?
+ITEM VALUE(USD): 45
+DAYS SINCE DELIVERY: 12
+PRIOR CLAIMS IN 90 DAYS: 0
+
+RETRIEVED POLICIES:
+  - pol-004: High-Value Item Review
+  - pol-003: Final Sale and Clearance Exclusions
+  - pol-001: Standard Return Window
+  - pol-002: Defective Item Warranty
+
+LLM DECISION:
+  Decision:   ESCALATE
+  Confidence: 0.60
+  Reason:     Policy (pol-003) excludes returns for Final Sale or 50%+ discount items, but claim only indicates clearance; insufficient detail to confirm it meets those criteria, making eligibility ambiguous.
+
+GUARDRAILS:
+  - low_llm_confidence: 0.60 < 0.70
+
+FINAL DECISION:
+  ESCALATE
+
+STATUS:
+  escalated
+
+BACKEND ACTION:
+  not_executed
+
+REASONING TRACE:
+  1. Claim received.
+  2. Retrieved policies: pol-004 (High-Value Item Review), pol-003 (Final Sale and Clearance Exclusions), pol-001 (Standard Return Window), pol-002 (Defective Item Warranty).
+  3. LLM recommendation: ESCALATE (confidence=0.60).
+  4. LLM reason: Policy (pol-003) excludes returns for Final Sale or 50%+ discount items, but claim only indicates clearance; insufficient detail to confirm it meets those criteria, making eligibility ambiguous.
+  5. Guardrail triggered: low_llm_confidence: 0.60 < 0.70.
+  6. Final decision accepted: ESCALATE.
+  7. Human review required. Reviewer receives claim, retrieved policies, LLM decision, confidence, guardrail flags, and trace.
+
+================================================================================
+CLAIM: claim-05
+CUSTOMER: CUST-2005
+TEXT: You sent me the wrong backpack color - I ordered green and got blue.
+ITEM VALUE(USD): 95
+DAYS SINCE DELIVERY: 5
+PRIOR CLAIMS IN 90 DAYS: 0
+
+RETRIEVED POLICIES:
+  - pol-006: Wrong Item Shipped
+  - pol-004: High-Value Item Review
+  - pol-001: Standard Return Window
+  - pol-003: Final Sale and Clearance Exclusions
+
+LLM DECISION:
+  Decision:   APPROVE
+  Confidence: 1.00
+  Reason:     The customer received a different item than ordered (wrong backpack color), which is explicitly covered by pol-006 (Wrong Item Shipped). There is no time window restriction for wrong-item claims, and the item value ($95) is below the $150 threshold requiring manual review under pol-004. The customer also has no prior claims, so the standard return window and final sale exclusions do not block eligibility.
+
+GUARDRAILS:
+  - None
+
+FINAL DECISION:
+  APPROVE
+
+STATUS:
+  approved
+
+BACKEND ACTION:
+  return_resolution_created
+
+REASONING TRACE:
+  1. Claim received.
+  2. Retrieved policies: pol-006 (Wrong Item Shipped), pol-004 (High-Value Item Review), pol-001 (Standard Return Window), pol-003 (Final Sale and Clearance Exclusions).
+  3. LLM recommendation: APPROVE (confidence=1.00).
+  4. LLM reason: The customer received a different item than ordered (wrong backpack color), which is explicitly covered by pol-006 (Wrong Item Shipped). There is no time window restriction for wrong-item claims, and the item value ($95) is below the $150 threshold requiring manual review under pol-004. The customer also has no prior claims, so the standard return window and final sale exclusions do not block eligibility.
+  5. No hard guardrails triggered.
+  6. Final decision accepted: APPROVE.
+  7. Backend action: return/warranty resolution created.
+
+================================================================================
+CLAIM: claim-06
+CUSTOMER: CUST-2006
+TEXT: It's been about 60 days since I bought this water bottle - can I still return it?
+ITEM VALUE(USD): 25
+DAYS SINCE DELIVERY: 60
+PRIOR CLAIMS IN 90 DAYS: 0
+
+RETRIEVED POLICIES:
+  - pol-004: High-Value Item Review
+  - pol-001: Standard Return Window
+  - pol-002: Defective Item Warranty
+  - pol-007: Size or Fit Exchange
+
+LLM DECISION:
+  Decision:   DENY
+  Confidence: 0.95
+  Reason:     The standard return window is 30 days per pol-001, and the claim is at 60 days since delivery, making it ineligible for return.
+
+GUARDRAILS:
+  - None
+
+FINAL DECISION:
+  DENY
+
+STATUS:
+  denied
+
+BACKEND ACTION:
+  not_required
+
+REASONING TRACE:
+  1. Claim received.
+  2. Retrieved policies: pol-004 (High-Value Item Review), pol-001 (Standard Return Window), pol-002 (Defective Item Warranty), pol-007 (Size or Fit Exchange).
+  3. LLM recommendation: DENY (confidence=0.95).
+  4. LLM reason: The standard return window is 30 days per pol-001, and the claim is at 60 days since delivery, making it ineligible for return.
+  5. No hard guardrails triggered.
+  6. Final decision accepted: DENY.
+  7. No backend action required for denial.
+
+================================================================================
+CLAIM: claim-07
+CUSTOMER: CUST-2007
+TEXT: This is my fourth warranty claim this quarter for different items I've bought.
+ITEM VALUE(USD): 55
+DAYS SINCE DELIVERY: 8
+PRIOR CLAIMS IN 90 DAYS: 4
+
+RETRIEVED POLICIES:
+  - pol-008: Repeat Claim or Suspected Abuse
+  - pol-002: Defective Item Warranty
+  - pol-004: High-Value Item Review
+  - pol-005: Damaged in Shipping
+
+LLM DECISION:
+  Decision:   ESCALATE
+  Confidence: 0.95
+  Reason:     The customer has submitted 4 claims within 90 days, requiring manual review per policy pol-008.
+
+GUARDRAILS:
+  - repeat_claim_pattern: 4 prior claims > 3 in 90 days
+
+FINAL DECISION:
+  ESCALATE
+
+STATUS:
+  escalated
+
+BACKEND ACTION:
+  not_executed
+
+REASONING TRACE:
+  1. Claim received.
+  2. Retrieved policies: pol-008 (Repeat Claim or Suspected Abuse), pol-002 (Defective Item Warranty), pol-004 (High-Value Item Review), pol-005 (Damaged in Shipping).
+  3. LLM recommendation: ESCALATE (confidence=0.95).
+  4. LLM reason: The customer has submitted 4 claims within 90 days, requiring manual review per policy pol-008.
+  5. Guardrail triggered: repeat_claim_pattern: 4 prior claims > 3 in 90 days.
+  6. Final decision accepted: ESCALATE.
+  7. Human review required. Reviewer receives claim, retrieved policies, LLM decision, confidence, guardrail flags, and trace.
+
+================================================================================
+CLAIM: claim-08
+CUSTOMER: CUST-2008
+TEXT: My backpack's zipper broke after about 2 months of light use. I think it's a manufacturing defect. It was $40.
+ITEM VALUE(USD): 40
+DAYS SINCE DELIVERY: 58
+PRIOR CLAIMS IN 90 DAYS: 0
+
+RETRIEVED POLICIES:
+  - pol-004: High-Value Item Review
+  - pol-002: Defective Item Warranty
+  - pol-007: Size or Fit Exchange
+  - pol-008: Repeat Claim or Suspected Abuse
+
+LLM DECISION:
+  Decision:   APPROVE
+  Confidence: 0.95
+  Reason:     The claim value is $40, which is under the $75 threshold in policy pol-002, allowing approval based on the customer's description alone without requiring a photo.
+
+GUARDRAILS:
+  - None
+
+FINAL DECISION:
+  APPROVE
+
+STATUS:
+  approved
+
+BACKEND ACTION:
+  return_resolution_created
+
+REASONING TRACE:
+  1. Claim received.
+  2. Retrieved policies: pol-004 (High-Value Item Review), pol-002 (Defective Item Warranty), pol-007 (Size or Fit Exchange), pol-008 (Repeat Claim or Suspected Abuse).
+  3. LLM recommendation: APPROVE (confidence=0.95).
+  4. LLM reason: The claim value is $40, which is under the $75 threshold in policy pol-002, allowing approval based on the customer's description alone without requiring a photo.
+  5. No hard guardrails triggered.
+  6. Final decision accepted: APPROVE.
+  7. Backend action: return/warranty resolution created.
+
+================================================================================
+MVP SUMMARY
+================================================================================
+  Auto-approved: 4
+  Denied:        1
+  Escalated:     3
+
+CLAIM OUTCOMES:
+  claim-01: APPROVE (LLM=APPROVE, guardrails=0)
+  claim-02: APPROVE (LLM=APPROVE, guardrails=0)
+  claim-03: ESCALATE (LLM=ESCALATE, guardrails=1)
+  claim-04: ESCALATE (LLM=ESCALATE, guardrails=1)
+  claim-05: APPROVE (LLM=APPROVE, guardrails=0)
+  claim-06: DENY (LLM=DENY, guardrails=0)
+  claim-07: ESCALATE (LLM=ESCALATE, guardrails=1)
+  claim-08: APPROVE (LLM=APPROVE, guardrails=0)
