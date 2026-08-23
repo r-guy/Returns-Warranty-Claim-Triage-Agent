@@ -2,6 +2,8 @@
 
 An automated claim triage system for Northwind Outdoor Gear that processes returns and warranty claims through policy retrieval, LLM-based decision making, and deterministic guardrails.
 
+## Source Code available at: https://github.com/r-guy/Returns-Warranty-Claim-Triage-Agent
+
 ## Project Structure
 
 | File | Description |
