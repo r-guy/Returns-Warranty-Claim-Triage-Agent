@@ -260,6 +260,9 @@ def main() -> None:
         print("\n" + "-" * 72)
         print(f"CLAIM: {claim['id']}")
         print(f"TEXT: {claim['claim_text']}")
+        print(f"ITEM VALUE(USD): {claim['item_value_usd']}")
+        print(f"DAYS SINCE DELIVERY: {claim['days_since_delivery']}")
+        print(f"PRIOR CLAIMS IN 90 DAYS: {claim['prior_claims_90d']}")
 
         print("\nRETRIEVED POLICIES:")
         for policy in retrieved:

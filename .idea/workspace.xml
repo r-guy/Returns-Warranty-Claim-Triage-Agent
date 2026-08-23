@@ -1,11 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="88aa5a2d-444b-406c-9f67-866d0ba62c61" name="Changes" comment="" />
+    <list default="true" id="88aa5a2d-444b-406c-9f67-866d0ba62c61" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/Part_1_deliverable.md" beforeDir="false" afterPath="$PROJECT_DIR$/Part_1_deliverable.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Part_2_deliverable.md" beforeDir="false" afterPath="$PROJECT_DIR$/Part_2_deliverable.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/part_3_poc.py" beforeDir="false" afterPath="$PROJECT_DIR$/part_3_poc.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/part_4_mvp.py" beforeDir="false" afterPath="$PROJECT_DIR$/part_4_mvp.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/part_4_requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/part_4_requirements.txt" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -22,11 +38,28 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "main",
+    "last_opened_file_path": "/Users/apurbanath/PycharmProjects/Returns_&_Warranty_Claim_Triage_Agent",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "vue.rearranger.settings.migration": "true"
+  },
+  "keyToStringList": {
+    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
+      "PLAIN_TEXT"
+    ]
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -42,7 +75,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1787477695532</updated>
-      <workItem from="1787477696667" duration="2000" />
+      <workItem from="1787477696667" duration="12266000" />
     </task>
     <servers />
   </component>
